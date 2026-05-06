@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academy High School - Quality Education for Excellence</title>
+
+    <style>
+        /* ===== GLOBAL STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+        /* ===== HEADER & NAVIGATION ===== */
+        header {
+            background-color: #003d7a;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 1rem;
+        }
+
+        .school-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #ffc107;
+            border-bottom: 2px solid #ffc107;
+            padding-bottom: 0.3rem;
+        }
+
+        /* Mobile menu toggle button */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* ===== HOME SECTION ===== */
+        #home {
+            background: linear-gradient(135deg, #003d7a 0%, #0056a8 100%);
+            color: white;
+            padding: 4rem 1rem;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .home-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .home-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .home-content p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .welcome-btn {
+            background-color: #ffc107;
+            color: #003d7a;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .welcome-btn:hover {
+            background-color: #ffb300;
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ===== SECTION STYLES ===== */
+        section {
+            margin: 3rem 0;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        section h2 {
+            color: #003d7a;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #ffc107;
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        section p {
+            margin-bottom: 1rem;
+            text-align: justify;
+            color: #555;
+        }
+
+        /* ===== COURSES SECTION ===== */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .course-card {
+            background-color: #f9f9f9;
+            border-left: 4px solid #003d7a;
+            padding: 1.5rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            background-color: #e8f4fd;
+        }
+
+        .course-card h3 {
+            color: #003d7a;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .course-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #003d7a;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #003d7a;
+            box-shadow: 0 0 5px rgba(0, 61, 122, 0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background-color: #003d7a;
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #0056a8;
+            transform: scale(1.02);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Success message */
+        .success-message {
+            display: none;
+            background-color: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #28a745;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #003d7a;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            color: white;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            /* Mobile navigation */
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 60px;
+                right: 0;
+                background-color: #003d7a;
+                flex-direction: column;
+                width: 100%;
+                padding: 1rem;
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .header-container {
+                flex-wrap: wrap;
+            }
+
+            /* Home section adjustments */
+            #home {
+                padding: 2rem 1rem;
+            }
+
+            .home-content h1 {
+                font-size: 1.8rem;
+            }
+
+            .home-content p {
+                font-size: 1rem;
+            }
+
+            /* Courses grid adjustments */
+            .courses-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            /* Section adjustments */
+            section {
+                margin: 2rem 0;
+                padding: 1.5rem;
+            }
+
+            section h2 {
+                font-size: 1.5rem;
+            }
+
+            /* Contact form adjustments */
+            .contact-container {
+                padding: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .school-name {
+                font-size: 1.3rem;
+            }
+
+            .home-content h1 {
+                font-size: 1.5rem;
+            }
+
+            section h2 {
+                font-size: 1.3rem;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER WITH NAVIGATION ===== -->
+    <header>
+        <div class="header-container">
+            <div class="school-name">🎓 Academy High School</div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <nav id="navMenu">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main>
+        <!-- ===== HOME SECTION ===== -->
+        <section id="home">
+            <div class="home-content">
+                <h1>Welcome to Academy High School</h1>
+                <p>
+                    We are committed to providing quality education and empowering students to achieve their full potential.
+                    Our dedicated faculty and modern facilities ensure an enriching learning experience for all students.
+                </p>
+                <button class="welcome-btn" id="welcomeBtn">Click to Learn More!</button>
+            </div>
+        </section>
+
+        <!-- ===== ABOUT SECTION ===== -->
+        <section id="about">
+            <h2>About Our School</h2>
+            <p>
+                Academy High School has been serving the community for over 25 years. We pride ourselves on our excellence
+                in academics, sports, and extracurricular activities. Our mission is to nurture responsible, creative, and
+                analytical thinkers who contribute positively to society.
+            </p>
+            <p>
+                With a team of experienced educators and state-of-the-art facilities, we provide a comprehensive education
+                that combines traditional values with modern learning approaches. We believe in the holistic development of
+                every student and encourage them to pursue their passions.
+            </p>
+            <p>
+                Our school is recognized for its innovative teaching methods, inclusive environment, and commitment to
+                student success. Join us on our journey to excellence!
+            </p>
+        </section>
+
+        <!-- ===== COURSES SECTION ===== -->
+        <section id="courses">
+            <h2>Our Courses</h2>
+            <div class="courses-grid">
+                <!-- Course 1 -->
+                <div class="course-card">
+                    <h3>📚 Science & Mathematics</h3>
+                    <p>
+                        Explore the wonders of science and master mathematical concepts. From physics to chemistry and
+                        advanced calculus, we provide comprehensive science education.
+                    </p>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="course-card">
+                    <h3>🌍 Languages & Literature</h3>
+                    <p>
+                        Develop language skills in English, Spanish, French, and more. Our literature curriculum fosters
+                        critical thinking and appreciation for diverse cultures.
+                    </p>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="course-card">
+                    <h3>💻 Information Technology</h3>
+                    <p>
+                        Learn the latest in computer science, coding, web development, and digital design. Prepare for a
+                        career in the technology industry with hands-on projects.
+                    </p>
+                </div>
+
+                <!-- Course 4 -->
+                <div class="course-card">
+                    <h3>🎨 Arts & Humanities</h3>
+                    <p>
+                        Unleash your creativity through visual arts, music, and humanities. Explore history, philosophy,
+                        and creative expression in our well-equipped studios.
+                    </p>
+                </div>
+
+                <!-- Course 5 -->
+                <div class="course-card">
+                    <h3>⚽ Physical Education</h3>
+                    <p>
+                        Build fitness, teamwork, and leadership skills. We offer various sports programs and activities to
+                        promote a healthy and active lifestyle.
+                    </p>
+                </div>
+
+                <!-- Course 6 -->
+                <div class="course-card">
+                    <h3>📖 Social Studies</h3>
+                    <p>
+                        Understand our world through history, geography, economics, and civic studies. Develop global
+                        awareness and informed citizenship.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CONTACT SECTION ===== -->
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <div class="contact-container">
+                <div class="success-message" id="successMessage">
+                    ✓ Thank you! Your message has been sent successfully. We will get back to you soon.
+                </div>
+                <form id="contactForm">
+                    <!-- Name Field -->
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name" 
+                            placeholder="Enter your full name"
+                            required
+                        >
+                    </div>
+
+                    <!-- Email Field -->
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            placeholder="Enter your email address"
+                            required
+                        >
+                    </div>
+
+                    <!-- Message Field -->
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea 
+                            id="message" 
+                            name="message" 
+                            placeholder="Write your message here..."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <p>&copy; 2026 Academy High School. All rights reserved.</p>
+        <p>📧 Email: info@academyhs.edu | 📞 Phone: (555) 123-4567</p>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // ===== MOBILE MENU TOGGLE =====
+        // This function allows the mobile menu to open and close
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        menuToggle.addEventListener('click', function() {
+            // Toggle the 'active' class to show/hide the menu
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu when a link is clicked
+        const navLinks = navMenu.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                // Remove the 'active' class to close the menu
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // ===== WELCOME BUTTON FUNCTIONALITY =====
+        // This function displays a welcome message when the button is clicked
+        const welcomeBtn = document.getElementById('welcomeBtn');
+
+        welcomeBtn.addEventListener('click', function() {
+            // Show an alert with a welcome message
+            alert('🎉 Welcome to Academy High School!\n\nWe are excited to have you here. Explore our courses, learn about our mission, and feel free to reach out with any questions!');
+        });
+
+        // ===== CONTACT FORM VALIDATION =====
+        // This function validates the contact form before submission
+        const contactForm = document.getElementById('contactForm');
+        const successMessage = document.getElementById('successMessage');
+
+        contactForm.addEventListener('submit', function(event) {
+            // Prevent the form from actually submitting to a server
+            event.preventDefault();
+
+            // Get the form field values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            // ===== VALIDATION CHECKS =====
+            // Check if name field is empty
+            if (name === '') {
+                alert('❌ Error: Please enter your full name.');
+                return;
+            }
+
+            // Check if email field is empty
+            if (email === '') {
+                alert('❌ Error: Please enter your email address.');
+                return;
+            }
+
+            // Validate email format using a regular expression
+            // This checks if the email has the format: something@something.something
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('❌ Error: Please enter a valid email address.');
+                return;
+            }
+
+            // Check if message field is empty
+            if (message === '') {
+                alert('❌ Error: Please enter your message.');
+                return;
+            }
+
+            // ===== IF ALL VALIDATIONS PASS =====
+            // Show success message
+            successMessage.style.display = 'block';
+
+            // Show an alert to confirm successful submission
+            alert('✓ Success! Your message has been sent. Thank you for contacting us!');
+
+            // Clear the form fields
+            contactForm.reset();
+
+            // Hide the success message after 5 seconds
+            setTimeout(function() {
+                successMessage.style.display = 'none';
+            }, 5000);
+        });
+
+        // Hide success message when user starts typing
+        const formInputs = contactForm.querySelectorAll('input, textarea');
+        formInputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                successMessage.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
